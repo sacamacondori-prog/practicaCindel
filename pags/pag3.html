@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <script src="../js/ejercicio1.js"></script>
+    <div class="titulo">
+        <h1>PAGINA DE ANGEL</h1>
+    </div>
+    
+    <div class="contenedor-principal">
+        <nav class="menu">
+            <ul>
+                <li><a href="../index.html">Menu principal</a></li>
+                <li><a href="pag1.html">Pagina 1</a></li>
+                <li><a href="pag2.html">Pagina 2</a></li>
+                <li><a href="pag3.html">Pagina 3</a></li>
+                <li><a href="pag4.html">Pagina 4</a></li>
+                <li><a href="pag5.html">Pagina 5</a></li>
+            </ul>
+        </nav>
+        
+        <article class="contenido">
+    <div class="formulario-contenedor">
+        <div class="form-header">
+            <div class="avatar">CI</div>
+            <h2>Perfil Personal</h2>
+            <p class="subtitulo">Cindel Isabel Choque Chipana</p>
+        </div>
+
+        <form id="miFormulario">
+
+            <div class="seccion">
+                <h3> Información Personal</h3>
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" value="Cindel Isabel Choque Chipana">
+                </div>
+
+                <div class="campo">
+                    <label for="apodo">Apodo:</label>
+                    <input type="text" id="apodo" placeholder="¿Cómo te llaman?">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">Fecha de nacimiento:</label>
+                    <input type="date" id="fecha" value="2006-02-19">
+                </div>
+
+                <div class="campo">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" value="20" min="0" max="120" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="genero">Género:</label>
+                    <select id="genero">
+                        <option value="femenino" selected>Femenino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="otro">Prefiero no decir</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="nacionalidad">Nacionalidad:</label>
+                    <input type="text" id="nacionalidad" value="Boliviana">
+                </div>
+
+                <div class="campo">
+                    <label for="estado">Estado civil:</label>
+                    <select id="estado">
+                        <option value="soltera" selected>Soltera</option>
+                        <option value="casada">Casada</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h3> Contacto</h3>
+
+                <div class="campo">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" value="Cindel-Isa@gmail.com">
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" placeholder="+591 000 000 00">
+                </div>
+
+                <div class="campo">
+                    <label for="direccion">Dirección:</label>
+                    <input type="text" id="direccion" placeholder="Ciudad, País">
+                </div>
+
+                <div class="campo">
+                    <label for="instagram">Instagram:</label>
+                    <input type="url" id="instagram" placeholder="https://instagram.com/...">
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h3> Preferencias</h3>
+
+                <div class="campo">
+                    <label for="color">Color favorito:</label>
+                    <input type="color" id="color" value="#ff69b4">
+                    <span id="nombreColor">Rosa </span>
+                </div>
+
+                <div class="campo">
+                    <label>Pasatiempos:</label>
+                    <div class="checkboxes">
+                        <label><input type="checkbox">  Música</label>
+                        <label><input type="checkbox">  Lectura</label>
+                        <label><input type="checkbox">  Viajes</label>
+                        <label><input type="checkbox">  Arte</label>
+                        <label><input type="checkbox">  Videojuegos</label>
+                        <label><input type="checkbox">  Cocina</label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="cancion">Canción favorita:</label>
+                    <input type="text" id="cancion" placeholder="Título - Artista">
+                </div>
+
+                <div class="campo">
+                    <label for="pelicula">Película favorita:</label>
+                    <input type="text" id="pelicula" placeholder="Nombre de la película">
+                </div>
+
+                <div class="campo">
+                    <label for="comida">Comida favorita:</label>
+                    <input type="text" id="comida" placeholder="¿Qué te gusta comer?">
+                </div>
+
+                <div class="campo">
+                    <label for="humor">Estado de ánimo hoy:</label>
+                    <input type="range" id="humor" min="1" max="10" value="8">
+                    <span id="valorHumor">8/10 </span>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h3> Sobre mí</h3>
+
+                <div class="campo">
+                    <label for="bio">Biografía:</label>
+                    <textarea id="bio" rows="4" placeholder="Cuéntanos algo sobre ti..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="sueno">Sueño o meta:</label>
+                    <input type="text" id="sueno" placeholder="¿Qué quieres lograr?">
+                </div>
+
+                <div class="campo">
+                    <label for="frase">Frase favorita:</label>
+                    <input type="text" id="frase" placeholder="Una frase que te inspire...">
+                </div>
+
+                <div class="campo">
+                    <label for="foto">Foto de perfil:</label>
+                    <input type="file" id="foto" accept="image/*">
+                </div>
+            </div>
+
+            <div class="botones">
+                <button type="submit" id="btnGuardar"> Guardar</button>
+                <button type="reset" id="btnLimpiar"> Limpiar</button>
+            </div>
+
+        </form>
+
+        <div id="mensaje" class="mensaje oculto"></div>
+    </div>
+</article>
+    </div>
+    
+    <div class="pie-pagina">
+        <footer>Desarrollado por: Angel Giovanni Sacama Condori 2026</footer>
+    </div>
+</body>
+</html>

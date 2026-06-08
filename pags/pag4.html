@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Bases - Angel</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <div class="titulo">
+        <h1>PAGINA DE ANGEL</h1>
+    </div>
+    
+    <div class="contenedor-principal">
+        <nav class="menu">
+            <ul>
+                <li><a href="../index.html">Menu principal</a></li>
+                <li><a href="pag1.html">Pagina 1</a></li>
+                <li><a href="pag2.html">Pagina 2</a></li>
+                <li><a href="pag3.html">Pagina 3</a></li>
+                <li><a href="pag4.html">Pagina 4</a></li>
+                <li><a href="pag5.html">Pagina 5</a></li>
+            </ul>
+        </nav>
+        
+        <article class="contenido">
+            <div class="calculadora-bases">
+                <h2>Calculadora de Conversión entre Bases</h2>
+                
+                <div class="calc-input-group">
+                    <label for="inputValue">Valor a convertir:</label>
+                    <input type="text" id="inputValue" placeholder="Ej: 255" value="255">
+                </div>
+
+                <div class="calc-input-group">
+                    <label for="fromBase">Desde base:</label>
+                    <select id="fromBase">
+                        <option value="2">Binario (Base 2)</option>
+                        <option value="8">Octal (Base 8)</option>
+                        <option value="10" selected>Decimal (Base 10)</option>
+                        <option value="16">Hexadecimal (Base 16)</option>
+                    </select>
+                </div>
+
+                <div class="calc-input-group">
+                    <label for="toBase">Hacia base:</label>
+                    <select id="toBase">
+                        <option value="2">Binario (Base 2)</option>
+                        <option value="8">Octal (Base 8)</option>
+                        <option value="10">Decimal (Base 10)</option>
+                        <option value="16" selected>Hexadecimal (Base 16)</option>
+                    </select>
+                </div>
+
+                <button id="convertBtn">Convertir</button>
+
+                <div class="calc-resultado">
+                    <h3>Resultado:</h3>
+                    <div id="resultValue">-</div>
+                </div>
+
+                <div class="calc-error" id="errorMessage"></div>
+            </div>
+        </article>
+    </div>
+    
+    <div class="pie-pagina">
+        <footer>Desarrollado por: Angel Giovanni Sacama Condori 2026</footer>
+    </div>
+
+    <script>
+        (function() {
+            // Obtener elementos
+            const inputValue = document.getElementById('inputValue');
+            const fromBase = document.getElementById('fromBase');
+            const toBase = document.getElementById('toBase');
+            const convertBtn = document.getElementById('convertBtn');
+            const resultValue = document.getElementById('resultValue');
+            const errorMessage = document.getElementById('errorMessage');
+
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.classList.add('show');
+                resultValue.textContent = '-';
+                
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 3000);
+            }
+
+            function isValidForBase(value, base) {
+                if (value === '') return false;
+                
+                switch(base) {
+                    case 2:
+                        return /^[01]+$/.test(value);
+                    case 8:
+                        return /^[0-7]+$/.test(value);
+                    case 10:
+                        return /^\d+$/.test(value);
+                    case 16:
+                        return /^[0-9A-Fa-f]+$/.test(value);
+                    default:
+                        return false;
+                }
+            }
+
+            function convert() {
+                // Limpiar error
+                errorMessage.classList.remove('show');
+                
+                const value = inputValue.value.trim();
+                const fromBaseNum = parseInt(fromBase.value);
+                const toBaseNum = parseInt(toBase.value);
+                
+                if (value === '') {
+                    showError('Por favor, ingrese un valor para convertir');
+                    return;
+                }
+                
+                // Validar el valor para la base de origen
+                if (!isValidForBase(value, fromBaseNum)) {
+                    let baseName = '';
+                    switch(fromBaseNum) {
+                        case 2: baseName = 'binario'; break;
+                        case 8: baseName = 'octal'; break;
+                        case 10: baseName = 'decimal'; break;
+                        case 16: baseName = 'hexadecimal'; break;
+                    }
+                    showError(`El valor "${value}" no es válido para ${baseName}`);
+                    return;
+                }
+                
+                try {
+                    // Convertir a decimal primero
+                    let decimalValue;
+                    
+                    if (fromBaseNum === 10) {
+                        decimalValue = parseInt(value, 10);
+                    } else if (fromBaseNum === 16) {
+                        decimalValue = parseInt(value, 16);
+                    } else {
+                        decimalValue = parseInt(value, fromBaseNum);
+                    }
+                    
+                    if (isNaN(decimalValue)) {
+                        showError('Error en la conversión');
+                        return;
+                    }
+                    
+                    // Convertir de decimal a la base destino
+                    let result;
+                    if (toBaseNum === 10) {
+                        result = decimalValue.toString();
+                    } else if (toBaseNum === 16) {
+                        result = decimalValue.toString(16).toUpperCase();
+                    } else {
+                        result = decimalValue.toString(toBaseNum);
+                    }
+                    
+                    resultValue.textContent = result;
+                    
+                } catch(error) {
+                    showError('Error en la conversión');
+                    console.error(error);
+                }
+            }
+
+            // Eventos
+            convertBtn.addEventListener('click', convert);
+            inputValue.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') convert();
+            });
+            
+            // Ejecutar conversión inicial para mostrar un ejemplo
+            convert();
+        })();
+    </script>
+</body>
+</html>
